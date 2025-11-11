@@ -1,0 +1,314 @@
+/* Layout */
+.page {
+    max-width: 720px;
+    margin: 32px auto;
+    padding: 24px;
+  }
+  
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .headerTitle {
+    font-size: 20px;
+    font-weight: 600;
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .roleSwitch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .roleSwitch button[disabled] {
+    opacity: 0.6;
+    cursor: default;
+    border: 1px solid #d0d7de;
+  }
+  
+  /* Item list */
+  .itemList {
+    list-style: none;
+    padding: 0;
+    margin-top: 16px;
+  }
+  
+  .itemRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .itemRow:hover {
+    background: #fafafa;
+  }
+  
+  /* Footer přidávání položky */
+  .addItemFooter {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    padding: 8px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 8px;
+  }
+  
+  /* Modal */
+  .modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+  
+  .modalCard {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    width: 360px;
+    max-width: 90vw;
+    box-shadow: 0 12px 32px rgba(0,0,0,.2);
+  }
+  
+  .modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  /* Desktop úpravy */
+  @media (min-width: 768px) {
+    .page {
+      max-width: 920px;
+      padding: 32px;
+    }
+  
+    /* Na desktopu footer nebude sticky a nebude mít horní border */
+    .addItemFooter {
+      position: static;
+      border-top: none;
+      padding: 12px 0 0 0;
+    }
+  
+    .modalCard {
+      width: 480px;
+    }
+  }
+  
+
+ /* === Ticky theme tokens === */
+:root{
+    --ticky-purple:#7A4BFF;
+    --ticky-purple-200:#BFA7FF;
+    --ticky-purple-700:#6436D9;
+    --ticky-bg:#ffffff;
+    --ticky-text:#0f172a;
+    --ticky-muted:#64748b;
+    --ticky-danger:#ff5b5b;
+    --radius-xl:24px;
+  }
+  
+  /* Top bar */
+  .tickyTopbar{
+    background:var(--ticky-purple);
+    color:#fff;
+    height:84px;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 24px;
+  }
+  .tickyBrand{ font-size:44px; font-weight:800; letter-spacing:.5px; }
+  .tickyRight{ display:flex; align-items:center; gap:16px; }
+  .tickyAvatar{
+    width: 80px;
+    height: 80px;
+    border-radius:99px;
+    background:#c9b6ff;
+    display:grid;
+    place-items:center;
+    font-weight:700;
+    color:#4b2bb3;
+    font-size: 30px;
+  }
+  .tickyFlag{ width:26px; height:26px; border-radius:6px; background:#e5e7eb; display:grid; place-items:center; }
+  
+  /* Page */
+  .page{ max-width:980px; margin:32px auto; padding:0 24px; }
+  
+  /* Back button */
+  .backBtn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 14px; border-radius:12px;
+    border:1px solid #d0d7de; background:#fff; cursor:pointer; margin:16px 0 8px;
+  }
+  .backBtn:hover{ background:#fafafa; }
+  
+  /* Header */
+  .headerTitle{
+    font-size:56px; font-weight:800; margin:32px 0 8px; text-align:center;
+  }
+  .headerSubtitle{
+    width:100%; text-align:center; color:var(--ticky-muted);
+    font-size:22px; margin-bottom:24px;
+  }
+  .titleInput{
+    width:100%;
+    text-align:center;
+    font-size:56px;
+    font-weight:800;
+    border:1px solid #d0d7de;
+    border-radius:12px;
+    padding:10px 14px;
+  }
+  
+  
+  /* Controls row - user and menu */
+  .controlsRow{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; margin:8px 0 24px;
+  }
+  
+  /* Role switch */
+  .roleSwitch{ display:flex; align-items:center; gap:8px; }
+  .roleSwitch button{
+    padding:10px 14px; border-radius:12px; border:1px solid #d0d7de;
+    font-size:14px; background:#fff; cursor:pointer;
+  }
+  .roleSwitch button[disabled]{ background:#eee; opacity:.8; cursor:default; }
+  
+  /* Menu (⋯)*/
+  .menuWrap{ position:relative; }
+  .menuBtn{
+    width:52px; height:52px; border-radius:14px;
+    border:1px solid #d0d7de; background:#fff; font-size:24px; line-height:1;
+    cursor:pointer;
+  }
+  .menuBtn:hover{ background:#fafafa; }
+  .menuPanel{
+    position:absolute; right:0; top:100%;
+    background:#e5e5e5; border:2px solid var(--ticky-purple);
+    border-radius:14px; width:560px; max-width:90vw; overflow:hidden;
+    box-shadow:0 14px 40px rgba(0,0,0,.18); z-index:40;
+  }
+  .menuPanel button{
+    display:block; width:100%; text-align:center;
+    padding:20px 18px; border:0; background:#e3e3e3;
+    font-weight:800; font-size:24px;
+    border-bottom:2px solid var(--ticky-purple);
+    cursor:pointer;
+  }
+  .menuPanel button:last-child{ border-bottom:0; }
+  
+  .itemList{ list-style:none; padding:0; margin:12px 0 24px; display:grid; gap:14px; }
+  .itemRow{
+    display:flex; align-items:center; gap:12px;
+    background:var(--ticky-purple-200);
+    border-radius:999px; padding:16px 18px;
+  }
+  .itemRow .name{ flex:1; font-weight:800; font-size:28px; }
+  .itemRow.done .name{ text-decoration:none; opacity:1; }
+  
+  /* Checkbox*/
+  .check{
+    appearance:none; -webkit-appearance:none; outline:none;
+    width:54px; height:54px; border-radius:999px;
+    border:6px solid var(--ticky-purple); background:#fff;
+    display:inline-block; position:relative; cursor:pointer;
+  }
+  .check:checked{ background:var(--ticky-purple); }
+  
+  /* Delete button */
+  .deleteBtn{
+    width:68px; height:68px; border-radius:999px; border:0;
+    background:transparent; position:relative; cursor:pointer;
+  }
+  .deleteBtn::before, .deleteBtn::after{
+    content:""; position:absolute; left:18px; right:18px; top:31px;
+    height:8px; border-radius:4px; background:var(--ticky-danger);
+  }
+  .deleteBtn::before{ transform:rotate(45deg); }
+  .deleteBtn::after{ transform:rotate(-45deg); }
+  
+  /* Add item button*/
+  .fab{
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:28px;
+    width:96px;
+    height:96px;
+    border-radius:999px;
+    border:0;
+    background:var(--ticky-purple);
+    color:#fff;
+    font-size:54px;
+    font-weight:800;
+    box-shadow:0 14px 40px rgba(122,75,255,.45);
+    cursor:pointer; z-index:60;
+  }
+  .fab:disabled{ opacity:.6; cursor:not-allowed; }
+  
+  /* Modal */
+  .modalOverlay{
+    position:fixed; inset:0; background:rgba(0,0,0,.35);
+    display:flex; align-items:center; justify-content:center; z-index:50;
+  }
+  .modalCard{
+    background:#fff; border-radius:12px; padding:16px;
+    width:480px; max-width:90vw; box-shadow:0 12px 32px rgba(0,0,0,.2);
+  }
+  .modalHeader{ display:flex; align-items:center; justify-content:space-between; }
+  
+  /* Desktop*/
+  @media (min-width:768px){
+    .page{ max-width:980px; padding:0 24px; }
+  }
+  
+
+/*Profile - avatar + panel */
+.profileWrap { position: relative; }
+.profileBtn { cursor: pointer; border: none; background: transparent; }
+.profilePanel{
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  min-width: 240px;
+  padding: 12px;
+  z-index: 60;
+  box-shadow: 0 12px 32px rgba(0,0,0,.18);
+}
+.profileRow{ display: flex; align-items: center; gap: 12px; padding: 6px 4px 12px; border-bottom: 1px solid #eee; }
+.profileAvatarBig{
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+.profileName{ font-weight: 700; }
+.profileSub{ font-size: 18px; color: #424549; }
+.profileActions{ padding-top: 8px; display: grid; gap: 8px; }
+.profileActions button{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d0d7de;
+  background: #fff;
+  font-weight: 600;
+}
+.profileActions button:hover{ background: #f8fafc; }
